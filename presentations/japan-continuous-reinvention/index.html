@@ -1,7 +1,11 @@
 <title>Japan, Reinvented</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<!-- Fonts load without blocking first paint: a slow or unreachable font host
+     must never delay the deck. The fallback stacks in --serif/--sans/--mono
+     carry the design until the faces arrive. -->
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;600;800&family=Zen+Kaku+Gothic+New:wght@300;400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"></noscript>
 <style>
 /* ============================================================
    JAPAN — A Civilization in Continuous Reinvention
@@ -91,6 +95,10 @@ body{
 
 /* ---------- type ---------- */
 .pad{position:absolute;inset:0;padding:7.5cqh 6.5cqw;display:flex;flex-direction:column}
+/* Where a scene carries a source line, the content column stops above it. */
+.slide:has(.src) .pad{padding-bottom:12.6cqh}
+.slide:has(.src) .quiet{padding-bottom:12.8cqh}
+.slide:has(.src) .faces{height:calc(100% - 11.2cqh)}
 h1,h2,h3,p,ul,ol,figure{margin:0}
 .eyebrow{
   font-family:var(--mono);font-size:.86cqw;letter-spacing:.24em;text-transform:uppercase;
@@ -112,16 +120,25 @@ em{font-style:normal;color:var(--accent)}
 .cap{font-family:var(--mono);font-size:.82cqw;letter-spacing:.07em;color:var(--faint);line-height:1.5}
 .src{
   position:absolute;left:6.5cqw;right:6.5cqw;bottom:5.9cqh;
-  font-family:var(--mono);font-size:.72cqw;letter-spacing:.05em;color:#6A727A;
-  border-top:1px solid var(--rule-soft);padding-top:1.1cqh;
+  font-family:var(--mono);font-size:.70cqw;line-height:1.45;letter-spacing:.04em;color:#6A727A;
+  border-top:1px solid var(--rule-soft);padding-top:1cqh;
 }
 .stack{display:flex;flex-direction:column}
 .gap-s{gap:1.4cqh}.gap-m{gap:2.4cqh}.gap-l{gap:4cqh}
 .push{margin-top:auto}
 .center{align-items:center;text-align:center;justify-content:center}
 
+/* The narrative column: a half-bleed scene with the text held to one side.
+   Sized so a lede plus four paragraphs still clears the source line. */
+.narr{max-width:53ch;margin-top:auto;margin-bottom:auto;display:flex;flex-direction:column}
+.narr h1{font-size:3.5cqw;line-height:1.04}
+.narr .lede{font-size:1.42cqw;line-height:1.46;margin-top:1.9cqh;max-width:none}
+.narr .stack{margin-top:1.8cqh;gap:.95cqh}
+.narr p{font-size:1.02cqw;line-height:1.5}
+.narr + .push,.narr ~ .push{padding-top:1.8cqh}
+
 /* ---------- scene archetypes ---------- */
-.split{display:grid;grid-template-columns:1fr 1fr;height:100%;align-items:center;gap:5cqw}
+.split{display:grid;grid-template-columns:1fr 1fr;min-height:0;align-items:center;gap:5cqw}
 .split-3-2{grid-template-columns:3fr 2fr}
 .split-2-3{grid-template-columns:2fr 3fr}
 .halfart{position:absolute;top:0;bottom:0;width:50%;overflow:hidden}
@@ -141,7 +158,7 @@ em{font-style:normal;color:var(--accent)}
 
 /* triptych — the paradox device */
 .tri{display:grid;grid-template-columns:repeat(3,1fr);height:100%;gap:1px;background:var(--rule-soft)}
-.tri > div{position:relative;overflow:hidden;background:var(--ground);display:flex;flex-direction:column;justify-content:flex-end;padding:4.5cqh 2.6cqw}
+.tri > div{position:relative;overflow:hidden;background:var(--ground);display:flex;flex-direction:column;justify-content:flex-end;padding:4.5cqh 2.2cqw 8cqh}
 .tri canvas{position:absolute;inset:0;width:100%;height:100%}
 .tri .lbl{position:relative;z-index:2}
 .tri .vs{
@@ -196,6 +213,8 @@ em{font-style:normal;color:var(--accent)}
 /* data */
 .figwrap{position:relative;width:100%;flex:1;min-height:0;align-self:stretch}
 .figwrap svg{width:100%;height:100%;overflow:visible}
+.figwrap.has-legend{display:flex;flex-direction:column}
+.figwrap.has-legend svg{flex:1;min-height:0;height:auto}
 .legend{display:flex;gap:2cqw;flex-wrap:wrap;align-items:center}
 .legend span{display:flex;align-items:center;gap:.55cqw;font-family:var(--mono);font-size:.8cqw;color:var(--kasumi)}
 .legend i{width:.85cqw;height:.28cqh;border-radius:1px;display:block;flex:none}
@@ -384,13 +403,13 @@ kbd{border:1px solid var(--rule);padding:.1cqh .35cqw;border-radius:2px;color:va
 <section class="slide" data-act="1" data-title="The Paradox of Japan">
   <div class="tri" style="grid-template-columns:repeat(4,1fr)">
     <div><canvas data-art="shrine" data-seed="2"></canvas><div class="veil" style="background:linear-gradient(to top,rgba(10,14,16,.95),rgba(10,14,16,.15))"></div>
-      <div class="vs">01</div><div class="lbl"><h3>Shrine &amp; tower</h3><p style="font-size:.92cqw;margin-top:.7cqh">Ise Jingu is ritually rebuilt every twenty years. Tokyo rebuilds by demolition: the average dwelling is replaced within decades, not centuries.</p></div></div>
+      <div class="vs">01</div><div class="lbl"><h3>Shrine &amp; tower</h3><p style="font-size:.86cqw;line-height:1.5;margin-top:.7cqh">Ise Jingu is ritually rebuilt every twenty years. Tokyo rebuilds by demolition: the average dwelling is replaced within decades, not centuries.</p></div></div>
     <div><canvas data-art="hands" data-seed="7"></canvas><div class="veil" style="background:linear-gradient(to top,rgba(10,14,16,.95),rgba(10,14,16,.15))"></div>
-      <div class="vs">02</div><div class="lbl"><h3>Hand &amp; machine</h3><p style="font-size:.92cqw;margin-top:.7cqh">One of the world's most robot-dense manufacturing sectors sits beside workshops where a single lacquer surface still takes months.</p></div></div>
+      <div class="vs">02</div><div class="lbl"><h3>Hand &amp; machine</h3><p style="font-size:.86cqw;line-height:1.5;margin-top:.7cqh">One of the world's most robot-dense manufacturing sectors sits beside workshops where a single lacquer surface still takes months.</p></div></div>
     <div><canvas data-art="garden" data-seed="5"></canvas><div class="veil" style="background:linear-gradient(to top,rgba(10,14,16,.95),rgba(10,14,16,.15))"></div>
-      <div class="vs">03</div><div class="lbl"><h3>Stillness &amp; density</h3><p style="font-size:.92cqw;margin-top:.7cqh">A raked garden built for quiet contemplation is a ten-minute walk from crossings that move thousands of people per signal cycle.</p></div></div>
+      <div class="vs">03</div><div class="lbl"><h3>Stillness &amp; density</h3><p style="font-size:.86cqw;line-height:1.5;margin-top:.7cqh">A raked garden built for quiet contemplation is a ten-minute walk from crossings that move thousands of people per signal cycle.</p></div></div>
     <div><canvas data-art="konbini" data-seed="9"></canvas><div class="veil" style="background:linear-gradient(to top,rgba(10,14,16,.95),rgba(10,14,16,.15))"></div>
-      <div class="vs">04</div><div class="lbl"><h3>Season &amp; supply chain</h3><p style="font-size:.92cqw;margin-top:.7cqh">A cuisine organised around seasonality is delivered by one of the world's most precise year-round logistics systems.</p></div></div>
+      <div class="vs">04</div><div class="lbl"><h3>Season &amp; supply chain</h3><p style="font-size:.86cqw;line-height:1.5;margin-top:.7cqh">A cuisine organised around seasonality is delivered by one of the world's most precise year-round logistics systems.</p></div></div>
   </div>
   <div class="pad" style="justify-content:flex-start;pointer-events:none">
     <div class="eyebrow rise">Scene 03 &middot; The paradox</div>
@@ -469,7 +488,7 @@ kbd{border:1px solid var(--rule);padding:.1cqh .35cqw;border-radius:2px;color:va
   <div class="veil" style="background:linear-gradient(75deg,rgba(10,14,16,.95) 30%,rgba(10,14,16,.35) 68%,rgba(10,14,16,.6))"></div>
   <div class="pad">
     <div class="eyebrow rise">Scene 06 &middot; Terrain</div>
-    <div style="max-width:44ch;margin-top:auto;margin-bottom:auto">
+    <div class="narr">
       <h1 class="rise">Where mountains meet the sea</h1>
       <p class="lede rise" style="margin-top:2.4cqh">About three&#8209;quarters of Japan is mountainous. Almost everything &mdash; people, farms, factories, ports, runways &mdash; is compressed onto the remaining quarter, mostly narrow coastal plains.</p>
     </div>
@@ -573,9 +592,9 @@ kbd{border:1px solid var(--rule);padding:.1cqh .35cqw;border-radius:2px;color:va
   <div class="veil" style="background:linear-gradient(95deg,rgba(10,14,16,.93) 34%,rgba(10,14,16,.25))"></div>
   <div class="pad">
     <div class="eyebrow rise">Scene 09 &middot; Nature and settlement</div>
-    <div style="max-width:46ch;margin-top:auto;margin-bottom:auto">
+    <div class="narr">
       <h1 class="rise">Where humans meet the wild</h1>
-      <p class="lede rise" style="margin-top:2.2cqh">Roughly two&#8209;thirds of Japan is forest &mdash; a higher share than almost any other industrialised country. Much of it is not wilderness. It is managed, and it has been for centuries.</p>
+      <p class="lede rise">Roughly two&#8209;thirds of Japan is forest &mdash; a higher share than almost any other industrialised country. Much of it is not wilderness. It is managed, and it has been for centuries.</p>
       <div class="stack gap-s rise" style="margin-top:2.6cqh">
         <p><strong>Satoyama</strong> describes the worked border zone between village and mountain: coppiced woodland, irrigation ponds, paddies and grassland maintained by continuous low-intensity human use. Considerable Japanese biodiversity depends on that maintenance continuing.</p>
         <p>It is now failing in places &mdash; not from over-use but from abandonment. As rural populations age and shrink, the managed edge reverts, and deer and wild boar populations expand into farmland. Wildlife damage to agriculture is a recurring policy problem, and bear encounters have risen sharply in recent years.</p>
@@ -625,10 +644,10 @@ kbd{border:1px solid var(--rule);padding:.1cqh .35cqw;border-radius:2px;color:va
   <div class="veil" style="background:linear-gradient(100deg,rgba(16,13,10,.95) 36%,rgba(16,13,10,.3))"></div>
   <div class="pad">
     <div class="eyebrow rise">Scene 11 &middot; c. 14,000 &ndash; 300 BCE</div>
-    <div style="max-width:47ch;margin-top:auto;margin-bottom:auto">
+    <div class="narr">
       <h1 class="rise">Before Japan was Japan</h1>
-      <p class="lede rise" style="margin-top:2.2cqh">The Jomon period is named for the cord&#8209;marked pottery its people made &mdash; among the oldest ceramic traditions known anywhere on earth.</p>
-      <div class="stack gap-s rise" style="margin-top:2.4cqh">
+      <p class="lede rise">The Jomon period is named for the cord&#8209;marked pottery its people made &mdash; among the oldest ceramic traditions known anywhere on earth.</p>
+      <div class="stack gap-s rise">
         <p>Jomon communities were hunter&#8209;gatherers and foragers, but not nomadic in the way that phrase usually implies. Coastal and riverine abundance &mdash; nuts, fish, shellfish, deer, boar &mdash; supported long&#8209;occupied settlements, large shell middens, elaborate burial and ritual objects, and lacquerware, without a shift to grain agriculture.</p>
         <p>That matters analytically: this was a <em>sedentary society without farming</em>, which challenges the standard sequence in which settlement is assumed to follow agriculture.</p>
         <p>The Jomon Prehistoric Sites in Northern Japan were inscribed on the UNESCO World Heritage list in 2021 &mdash; recognition arriving some twelve thousand years after the fact.</p>
@@ -686,10 +705,10 @@ kbd{border:1px solid var(--rule);padding:.1cqh .35cqw;border-radius:2px;color:va
   <div class="veil" style="background:linear-gradient(80deg,rgba(16,13,10,.94) 40%,rgba(16,13,10,.25))"></div>
   <div class="pad">
     <div class="eyebrow rise">Scene 13 &middot; c. 300 &ndash; 538 CE</div>
-    <div style="max-width:44ch;margin-top:auto;margin-bottom:auto">
+    <div class="narr">
       <h1 class="rise">The birth of a state</h1>
-      <p class="lede rise" style="margin-top:2.2cqh">To build a tomb the size of a small town, you must be able to command thousands of people for years. The <em>kofun</em> are not just burials. They are proof of administrative capacity.</p>
-      <div class="stack gap-s rise" style="margin-top:2.4cqh">
+      <p class="lede rise">To build a tomb the size of a small town, you must be able to command thousands of people for years. The <em>kofun</em> are not just burials. They are proof of administrative capacity.</p>
+      <div class="stack gap-s rise">
         <p>The keyhole&#8209;shaped mounded tombs of the Kofun period spread across western and central Japan, largest around the Kinai region. The Mozu&ndash;Furuichi tomb clusters were inscribed by UNESCO in 2019; the largest, attributed to Emperor Nintoku, has a mounded length of about 486 metres.</p>
         <p>Grave goods change as the period advances &mdash; from mirrors and ritual objects toward horse tack, iron armour and weapons &mdash; tracking a shift from ritual authority toward military authority, and continuing exchange with the Korean peninsula.</p>
         <p>By the end of the period, one lineage in the Yamato region had established primacy over the others. That lineage became the imperial house.</p>
@@ -776,10 +795,10 @@ kbd{border:1px solid var(--rule);padding:.1cqh .35cqw;border-radius:2px;color:va
   <div class="veil" style="background:linear-gradient(95deg,rgba(16,13,10,.95) 38%,rgba(16,13,10,.2))"></div>
   <div class="pad">
     <div class="eyebrow rise">Scene 16 &middot; 794 &ndash; 1185</div>
-    <div style="max-width:46ch;margin-top:auto;margin-bottom:auto">
+    <div class="narr">
       <h1 class="rise">The court invents a culture</h1>
-      <p class="lede rise" style="margin-top:2.2cqh">Heian&#8209;kyo &mdash; today's Kyoto &mdash; produced an aristocratic culture of extraordinary refinement inside a political system that was quietly losing control of the countryside.</p>
-      <div class="stack gap-s rise" style="margin-top:2.4cqh">
+      <p class="lede rise">Heian&#8209;kyo &mdash; today's Kyoto &mdash; produced an aristocratic culture of extraordinary refinement inside a political system that was quietly losing control of the countryside.</p>
+      <div class="stack gap-s rise">
         <p>As official ties with Tang China lapsed in the late ninth century, court culture turned inward and became distinctly Japanese: <em>kana</em> writing, native poetic forms, a codified sensitivity to season, colour and gesture.</p>
         <p>Because literary Chinese was the prestige script for men, women of the court wrote in kana &mdash; and produced the period's most enduring literature. <strong>Murasaki Shikibu's <em>Tale of Genji</em></strong> (early 11th century), often described as the world's first psychological novel, and <strong>Sei Shonagon's <em>Pillow Book</em></strong> both came out of that constraint.</p>
         <p>Meanwhile, tax-exempt private estates (<em>shoen</em>) spread, provincial families armed themselves, and the court's fiscal grip weakened. The aesthetic golden age and the political decline are the same period.</p>
@@ -804,7 +823,7 @@ kbd{border:1px solid var(--rule);padding:.1cqh .35cqw;border-radius:2px;color:va
     <div class="eyebrow rise">Scene 17 &middot; A continuous narrative tradition</div>
     <h1 class="rise" style="margin-top:1.6cqh;max-width:24ch">How Japan tells stories</h1>
     <p class="lede rise" style="margin-top:1.8cqh;max-width:62ch">Japanese narrative forms have an unusual property: older forms rarely die when newer ones arrive. Noh did not end when Kabuki began. Neither ended when cinema began.</p>
-    <div class="figwrap rise" data-diagram="storyline" style="margin-top:2.4cqh;min-height:34cqh" aria-label="Timeline diagram showing Japanese narrative forms from the 8th century to the present, with each form continuing rather than being replaced"></div>
+    <div class="figwrap rise" data-diagram="storyline" style="margin-top:2.2cqh;min-height:30cqh" aria-label="Timeline diagram showing Japanese narrative forms from the 8th century to the present, with each form continuing rather than being replaced"></div>
     <div class="cols c3 rise" style="margin-top:1.4cqh">
       <div class="panel"><h3>Constraint became style</h3><p style="font-size:1cqw">Noh's masks, minimal sets and slow tempo were shaped by patronage, ritual context and cost. Restriction produced a distinctive theatrical grammar rather than a limitation.</p></div>
       <div class="panel"><h3>The commercial turn</h3><p style="font-size:1cqw">Kabuki and <em>bunraku</em> puppet theatre were popular commercial entertainment for Edo townspeople &mdash; repeatedly censored by authorities who found them socially disruptive.</p></div>
@@ -860,7 +879,7 @@ kbd{border:1px solid var(--rule);padding:.1cqh .35cqw;border-radius:2px;color:va
   <div class="pad">
     <div class="eyebrow rise">Scene 19 &middot; A thousand-year supply chain of images</div>
     <h1 class="rise" style="margin-top:1.4cqh;max-width:26ch">From <em>kami</em> to global franchise</h1>
-    <div class="figwrap rise" data-diagram="myth" style="margin-top:2.4cqh;min-height:36cqh" aria-label="Flow diagram tracing indigenous kami belief and folklore through woodblock printing and mass publishing into modern manga, anime and games"></div>
+    <div class="figwrap rise" data-diagram="myth" style="margin-top:2.2cqh;min-height:32cqh" aria-label="Flow diagram tracing indigenous kami belief and folklore through woodblock printing and mass publishing into modern manga, anime and games"></div>
     <div class="cols c3 rise" style="margin-top:1.6cqh">
       <div class="panel"><h3>An animist substrate</h3><p style="font-size:1cqw"><em>Kami</em> are not gods in the monotheistic sense &mdash; they are presences associated with places, forces, objects and ancestors. A worldview in which a river, a rock or a made object can have standing is unusually generative for storytelling.</p></div>
       <div class="panel"><h3>Catalogued and printed</h3><p style="font-size:1cqw">Edo-period artists such as Toriyama Sekien compiled illustrated encyclopaedias of <em>yokai</em>. Folklore became reproducible visual IP three centuries before the word existed.</p></div>
@@ -907,10 +926,10 @@ kbd{border:1px solid var(--rule);padding:.1cqh .35cqw;border-radius:2px;color:va
   <div class="veil" style="background:linear-gradient(90deg,rgba(12,11,12,.95) 40%,rgba(12,11,12,.3))"></div>
   <div class="pad">
     <div class="eyebrow rise">Scene 21 &middot; 1185 &ndash; 1333</div>
-    <div style="max-width:46ch;margin-top:auto;margin-bottom:auto">
+    <div class="narr">
       <h1 class="rise">The samurai state</h1>
-      <p class="lede rise" style="margin-top:2.2cqh">The Kamakura <em>bakufu</em> &mdash; literally "tent government" &mdash; was a military administration that ruled without abolishing the civil one it had displaced.</p>
-      <div class="stack gap-s rise" style="margin-top:2.4cqh">
+      <p class="lede rise">The Kamakura <em>bakufu</em> &mdash; literally "tent government" &mdash; was a military administration that ruled without abolishing the civil one it had displaced.</p>
+      <div class="stack gap-s rise">
         <p>Minamoto no Yoritomo built his government around a personal bond: the lord guaranteed land rights and confirmed inheritance; the retainer owed military service. This was a workable answer to the Heian problem of estates that no central authority could tax or police.</p>
         <p>Its most durable product was legal. The <em>Goseibai Shikimoku</em> of 1232 codified warrior custom in plain language &mdash; property, inheritance, disputes &mdash; and remained influential for centuries. Warrior rule was, from the beginning, substantially about land registry and litigation.</p>
         <p>Within decades, real power had shifted again: the Hojo family governed as regents to the shogun, who governed in the name of the emperor. Delegation on top of delegation became a recognisable feature of Japanese governance.</p>
@@ -1025,10 +1044,10 @@ kbd{border:1px solid var(--rule);padding:.1cqh .35cqw;border-radius:2px;color:va
   <div class="veil" style="background:linear-gradient(85deg,rgba(12,11,12,.95) 42%,rgba(12,11,12,.25))"></div>
   <div class="pad">
     <div class="eyebrow rise">Scene 25 &middot; Oda Nobunaga, 1534 &ndash; 1582</div>
-    <div style="max-width:45ch;margin-top:auto;margin-bottom:auto">
+    <div class="narr">
       <h1 class="rise">Breaking the old order</h1>
-      <p class="lede rise" style="margin-top:2.2cqh">Nobunaga's significance is less that he won battles than that he dismantled the institutions that made the old settlement possible.</p>
-      <div class="stack gap-s rise" style="margin-top:2.4cqh">
+      <p class="lede rise">Nobunaga's significance is less that he won battles than that he dismantled the institutions that made the old settlement possible.</p>
+      <div class="stack gap-s rise">
         <p>He destroyed the military power of major Buddhist establishments &mdash; the siege of Mount Hiei in 1571 and the decade&#8209;long war against the Ishiyama Honganji &mdash; removing armed religious institutions as independent political actors.</p>
         <p>He abolished tolls and guild monopolies in territories he controlled and promoted open markets (<em>rakuichi rakuza</em>), lowering the cost of internal trade. He promoted commanders on demonstrated ability rather than lineage alone.</p>
         <p>He was killed in 1582 by one of his own generals at Honnoji, with the country perhaps a third unified.</p>
@@ -1138,10 +1157,10 @@ kbd{border:1px solid var(--rule);padding:.1cqh .35cqw;border-radius:2px;color:va
   <div class="veil" style="background:linear-gradient(95deg,rgba(12,11,12,.95) 36%,rgba(12,11,12,.2))"></div>
   <div class="pad">
     <div class="eyebrow rise">Scene 29 &middot; The city</div>
-    <div style="max-width:44ch;margin-top:auto;margin-bottom:auto">
+    <div class="narr">
       <h1 class="rise">Edo</h1>
-      <p class="lede rise" style="margin-top:2.2cqh">By the eighteenth century Edo held on the order of a million people, placing it among the largest cities in the world &mdash; in a country supposedly turned inward.</p>
-      <div class="stack gap-s rise" style="margin-top:2.4cqh">
+      <p class="lede rise">By the eighteenth century Edo held on the order of a million people, placing it among the largest cities in the world &mdash; in a country supposedly turned inward.</p>
+      <div class="stack gap-s rise">
         <p>It was a city of severe constraints. Wooden construction and extreme density made fire catastrophic and routine; the Meireki fire of 1657 destroyed much of the city and killed tens of thousands. Edo developed professional firefighting brigades, firebreaks and a culture of rapid rebuilding.</p>
         <p>It was also, by the standards of contemporary large cities, remarkably functional. Water was supplied by an engineered aqueduct system. Human waste was collected and sold to farmers as fertiliser &mdash; a closed nutrient loop that also kept the city comparatively sanitary. Paper, metal, cloth and ash were all systematically recovered and resold.</p>
         <p>Literacy was widespread by pre&#8209;industrial standards, supported by <em>terakoya</em> schools, and it supported a large commercial publishing industry.</p>
@@ -1195,11 +1214,11 @@ kbd{border:1px solid var(--rule);padding:.1cqh .35cqw;border-radius:2px;color:va
   <canvas class="art" data-art="deskink" data-seed="19"></canvas>
   <div class="veil" style="background:linear-gradient(90deg,rgba(12,11,12,.35),rgba(12,11,12,.94) 55%)"></div>
   <div class="pad" style="align-items:flex-end">
-    <div style="max-width:47ch;margin-top:auto;margin-bottom:auto">
+    <div class="narr">
       <div class="eyebrow rise">Scene 31 &middot; The warrior class in peacetime</div>
       <h1 class="rise" style="margin-top:1.8cqh">The warrior becomes a clerk</h1>
-      <p class="lede rise" style="margin-top:2.2cqh">A hereditary military class with no wars to fight spent two centuries becoming something else: a salaried administrative elite.</p>
-      <div class="stack gap-s rise" style="margin-top:2.4cqh">
+      <p class="lede rise">A hereditary military class with no wars to fight spent two centuries becoming something else: a salaried administrative elite.</p>
+      <div class="stack gap-s rise">
         <p>Most samurai worked in domain administration &mdash; accounts, tax assessment, records, judicial and ceremonial duties &mdash; or held no post at all. They were paid stipends in rice whose real value eroded as the commercial economy developed and prices moved.</p>
         <p>Their education was reoriented toward Confucian scholarship, literacy and numeracy. Domain schools trained administrators. Martial arts continued as disciplined practice rather than preparation for combat.</p>
         <p>By the mid&#8209;nineteenth century many samurai households were in genuine financial difficulty, borrowing from merchants and taking side work. When the Meiji government abolished the status entirely and commuted stipends into bonds in the 1870s, it was dismantling a class already under severe strain &mdash; which is part of why the transition, though violently resisted in places, largely held.</p>
@@ -1322,10 +1341,10 @@ kbd{border:1px solid var(--rule);padding:.1cqh .35cqw;border-radius:2px;color:va
   <div class="veil" style="background:linear-gradient(85deg,rgba(13,12,14,.95) 40%,rgba(13,12,14,.25))"></div>
   <div class="pad">
     <div class="eyebrow rise">Scene 35 &middot; Building the physical country</div>
-    <div style="max-width:46ch;margin-top:auto;margin-bottom:auto">
+    <div class="narr">
       <h1 class="rise">Iron, steam, telegraph</h1>
-      <p class="lede rise" style="margin-top:2.2cqh">Japan's first railway opened between Tokyo and Yokohama in 1872, built with British engineering. Within four decades the country had a national network and was exporting locomotives' worth of expertise to its own colonies.</p>
-      <div class="stack gap-s rise" style="margin-top:2.4cqh">
+      <p class="lede rise">Japan's first railway opened between Tokyo and Yokohama in 1872, built with British engineering. Within four decades the country had a national network and was exporting locomotives' worth of expertise to its own colonies.</p>
+      <div class="stack gap-s rise">
         <p>The method was consistent: hire foreign experts at high salaries, send Japanese students abroad, build a state&#8209;run model factory, then sell it to private owners once the technology was absorbed. The Tomioka silk mill of 1872, built with French machinery and supervision, is the classic case &mdash; and is now a World Heritage site.</p>
         <p>Silk paid for it. Raw silk and tea were Japan's principal exports in the early Meiji decades, and silk earnings financed the imports of machinery that built heavier industry. An agrarian export product bootstrapped an industrial economy.</p>
         <p>The <em>oyatoi gaikokujin</em> &mdash; foreign employees &mdash; numbered in the thousands, and most were released within a decade or two as Japanese engineers took over. Technology transfer was explicitly designed to be temporary.</p>
@@ -1375,11 +1394,11 @@ kbd{border:1px solid var(--rule);padding:.1cqh .35cqw;border-radius:2px;color:va
   <canvas class="art" data-art="hands" data-seed="61"></canvas>
   <div class="veil" style="background:linear-gradient(90deg,rgba(13,12,14,.3),rgba(13,12,14,.95) 52%)"></div>
   <div class="pad" style="align-items:flex-end">
-    <div style="max-width:48ch;margin-top:auto;margin-bottom:auto">
+    <div class="narr">
       <div class="eyebrow rise">Scene 37 &middot; A careful argument about skill</div>
       <h1 class="rise" style="margin-top:1.8cqh">From craft to industry &mdash; carefully</h1>
-      <p class="lede rise" style="margin-top:2.2cqh">There is a popular claim that Japanese manufacturing excellence descends from samurai swordsmithing. It is appealing, and it does not survive contact with the evidence.</p>
-      <div class="stack gap-s rise" style="margin-top:2.4cqh">
+      <p class="lede rise">There is a popular claim that Japanese manufacturing excellence descends from samurai swordsmithing. It is appealing, and it does not survive contact with the evidence.</p>
+      <div class="stack gap-s rise">
         <p><strong>What is not supportable:</strong> a direct technical lineage. Modern steelmaking, machining tolerances and statistical quality control have essentially nothing in common with <em>tatara</em> smelting or forge-welding a blade.</p>
         <p><strong>What is supportable:</strong> Japan entered industrialisation with a deep stock of organised artisanal trades &mdash; carpentry, ceramics, textiles, papermaking, metal casting, lacquer, precision joinery &mdash; and with apprenticeship institutions capable of transmitting difficult tacit skills reliably across generations.</p>
         <p>That mattered in a specific way. The scarce input in early industrialisation was not machines, which could be bought. It was people who could make things accurately, diagnose faults, and maintain equipment. A society with functioning apprenticeship had a supply of trainable hands and, crucially, of people who could <em>teach</em>.</p>
@@ -1617,10 +1636,10 @@ kbd{border:1px solid var(--rule);padding:.1cqh .35cqw;border-radius:2px;color:va
   <div class="veil" style="background:linear-gradient(88deg,rgba(8,12,16,.95) 40%,rgba(8,12,16,.22))"></div>
   <div class="pad">
     <div class="eyebrow rise">Scene 45 &middot; 1945 &ndash; 1955</div>
-    <div style="max-width:46ch;margin-top:auto;margin-bottom:auto">
+    <div class="narr">
       <h1 class="rise">Starting from ash</h1>
-      <p class="lede rise" style="margin-top:2.2cqh">In 1946 Japan's industrial production stood at a small fraction of its pre&#8209;war level, food was rationed and inadequate, and the black market was where much of the economy actually happened.</p>
-      <div class="stack gap-s rise" style="margin-top:2.4cqh">
+      <p class="lede rise">In 1946 Japan's industrial production stood at a small fraction of its pre&#8209;war level, food was rationed and inadequate, and the black market was where much of the economy actually happened.</p>
+      <div class="stack gap-s rise">
         <p><strong>Three reforms under the Occupation reset the economic base.</strong> Land reform transferred farmland from landlords to tenant cultivators, creating millions of owner&#8209;farmers and a rural consumer market. The <em>zaibatsu</em> were formally dissolved. Labour law legalised unions, and membership grew rapidly.</p>
         <p><strong>Then policy tightened.</strong> The 1949 Dodge Line imposed a severe stabilisation programme &mdash; balanced budget, fixed exchange rate at 360 yen to the dollar &mdash; that broke hyperinflation at the cost of a sharp recession.</p>
         <p><strong>Then, in 1950, the Korean War.</strong> US military procurement orders for trucks, textiles, ammunition and repair work delivered a large demand shock at exactly the moment Japanese industry had capacity and no market. Japanese accounts often call it the "divine wind" of procurement &mdash; a phrase carrying deliberate irony.</p>
@@ -1676,7 +1695,7 @@ kbd{border:1px solid var(--rule);padding:.1cqh .35cqw;border-radius:2px;color:va
   <div class="pad">
     <div class="eyebrow rise">Scene 47 &middot; The system, assembled</div>
     <h1 class="rise" style="margin-top:1.2cqh;max-width:24ch">The machine, component by component</h1>
-    <div class="figwrap rise" data-diagram="machine" style="margin-top:2.2cqh;min-height:44cqh" aria-label="System diagram of the post-war Japanese growth model showing how household savings, banks, industrial policy, keiretsu firms, supplier networks and export markets reinforced one another"></div>
+    <div class="figwrap rise" data-diagram="machine" style="margin-top:2cqh;min-height:40cqh" aria-label="System diagram of the post-war Japanese growth model showing how household savings, banks, industrial policy, keiretsu firms, supplier networks and export markets reinforced one another"></div>
     <p class="rise" style="max-width:100ch;margin-top:1.4cqh"><strong>Read it as a circuit, not a list.</strong> High household savings gave banks cheap deposits; regulated interest rates channelled that capital to industry at low cost; firms with patient capital could invest ahead of demand and hold market share over margin; exports earned foreign exchange to buy technology and raw materials; rising wages fed back into savings and domestic demand. Each element depended on the others.</p>
   </div>
   <div class="src">Sources: Bank of Japan and Ministry of Finance historical statistics; Economic Planning Agency white papers; scholarship on the post-war Japanese growth model.</div>
@@ -1753,10 +1772,10 @@ kbd{border:1px solid var(--rule);padding:.1cqh .35cqw;border-radius:2px;color:va
   <div class="veil" style="background:linear-gradient(88deg,rgba(8,12,16,.95) 42%,rgba(8,12,16,.2))"></div>
   <div class="pad">
     <div class="eyebrow rise">Scene 50 &middot; What Japan actually makes</div>
-    <div style="max-width:47ch;margin-top:auto;margin-bottom:auto">
+    <div class="narr">
       <h1 class="rise">Upstream, invisible, essential</h1>
-      <p class="lede rise" style="margin-top:2.2cqh">Ask what Japan manufactures and most people name finished goods. The more accurate answer is that Japan's strongest position is one or two steps <em>before</em> the finished good.</p>
-      <div class="stack gap-s rise" style="margin-top:2.4cqh">
+      <p class="lede rise">Ask what Japan manufactures and most people name finished goods. The more accurate answer is that Japan's strongest position is one or two steps <em>before</em> the finished good.</p>
+      <div class="stack gap-s rise">
         <p>Materials, components, and the machines that make other companies' products. These markets are small in revenue terms compared with consumer electronics, but they are defensible: qualification cycles are long, switching costs are high, and the knowledge is accumulated rather than purchased.</p>
         <p><strong>The clearest case is semiconductors.</strong> Japan lost the memory-chip leadership it held in the 1980s. But Japanese firms remained dominant in the inputs: Shin-Etsu and SUMCO together supply a majority of the world's silicon wafers, Japanese suppliers hold a very large share of the photoresist market, and Japanese firms hold roughly a third of the semiconductor manufacturing equipment market.</p>
         <p>That is a real strategic position, and it has become an instrument of policy &mdash; export controls on such materials have been used as leverage in recent trade disputes.</p>
@@ -1813,7 +1832,7 @@ kbd{border:1px solid var(--rule);padding:.1cqh .35cqw;border-radius:2px;color:va
       <h1 style="font-size:3.3cqw;max-width:22ch">The invisible journey of a camera sensor</h1>
       <p class="lede" style="font-size:1.2cqw;max-width:42ch">A representative composite, built from publicly documented industry structure &mdash; not a specific company's confidential supply chain.</p>
     </div>
-    <div class="figwrap rise" data-diagram="sankey" style="margin-top:2cqh;min-height:42cqh" aria-label="Flow diagram following a camera image sensor from imported raw silica and rare metals through Japanese wafer, chemical and equipment suppliers, fabrication, assembly, quality control, logistics and export to a global consumer device"></div>
+    <div class="figwrap rise" data-diagram="sankey" style="margin-top:1.8cqh;min-height:38cqh" aria-label="Flow diagram following a camera image sensor from imported raw silica and rare metals through Japanese wafer, chemical and equipment suppliers, fabrication, assembly, quality control, logistics and export to a global consumer device"></div>
     <div class="cols c4 rise" style="margin-top:1.2cqh;gap:2.4cqw">
       <div class="panel"><h3>Where the value concentrates</h3><p style="font-size:.92cqw">Not in assembly. In the wafer, the chemistry, the lithography step and the design &mdash; each a position built over decades.</p></div>
       <div class="panel"><h3>Where the risk concentrates</h3><p style="font-size:.92cqw">In the narrowest links. A single qualified supplier for one chemistry can gate an entire industry's output.</p></div>
@@ -1900,10 +1919,10 @@ kbd{border:1px solid var(--rule);padding:.1cqh .35cqw;border-radius:2px;color:va
   <div class="veil" style="background:linear-gradient(90deg,rgba(8,12,16,.95) 46%,rgba(8,12,16,.25))"></div>
   <div class="pad">
     <div class="eyebrow rise">Scene 55 &middot; Case study</div>
-    <div style="max-width:47ch;margin-top:auto;margin-bottom:auto">
+    <div class="narr">
       <h1 class="rise" style="font-size:3.4cqw">Nintendo: competing on a different axis</h1>
-      <p class="lede rise" style="margin-top:2cqh">Founded in 1889 making playing cards, Nintendo has spent most of its modern life deliberately avoiding the fight its competitors were having.</p>
-      <div class="stack gap-s rise" style="margin-top:2.2cqh">
+      <p class="lede rise">Founded in 1889 making playing cards, Nintendo has spent most of its modern life deliberately avoiding the fight its competitors were having.</p>
+      <div class="stack gap-s rise">
         <p><strong>The strategy, stated by the company itself,</strong> has often been described as "lateral thinking with seasoned technology" &mdash; using mature, cheap, well&#8209;understood components in a novel configuration, rather than competing on raw processing power.</p>
         <p><strong>The evidence.</strong> The Game Boy was technically modest against contemporaries and dominated handheld gaming on battery life, price and library. The Wii used motion control to reach people who did not consider themselves gamers. The Switch merged handheld and console into one device and became one of the best&#8209;selling systems ever made.</p>
         <p><strong>The asset that compounds.</strong> Mario, Zelda, Pok&eacute;mon and Animal Crossing are decades&#8209;old properties that sell hardware, sell software, and now generate revenue through film and location&#8209;based entertainment. Intellectual property, unlike silicon, does not become obsolete on a fabrication schedule.</p>
@@ -1960,11 +1979,11 @@ kbd{border:1px solid var(--rule);padding:.1cqh .35cqw;border-radius:2px;color:va
   <canvas class="art" data-art="rings" data-seed="88"></canvas>
   <div class="veil" style="background:linear-gradient(90deg,rgba(8,12,16,.28),rgba(8,12,16,.95) 52%)"></div>
   <div class="pad" style="align-items:flex-end">
-    <div style="max-width:48ch;margin-top:auto;margin-bottom:auto">
+    <div class="narr">
       <div class="eyebrow rise">Scene 57 &middot; Organisational time horizons</div>
       <h1 class="rise" style="margin-top:1.6cqh;font-size:3.4cqw">The business of continuity</h1>
-      <p class="lede rise" style="margin-top:2cqh">Japan has an unusually large number of very old companies. Researchers have identified thousands of firms in operation for over a century, and a smaller number past three hundred years &mdash; a concentration not matched elsewhere.</p>
-      <div class="stack gap-s rise" style="margin-top:2.2cqh">
+      <p class="lede rise">Japan has an unusually large number of very old companies. Researchers have identified thousands of firms in operation for over a century, and a smaller number past three hundred years &mdash; a concentration not matched elsewhere.</p>
+      <div class="stack gap-s rise">
         <p><strong>The structural explanations matter more than the cultural ones.</strong> Long domestic peace under the Tokugawa allowed businesses to compound across generations. Adult adoption of a capable successor &mdash; historically common in Japanese merchant and craft families &mdash; let a firm choose competence over primogeniture. Closely held ownership avoided pressure for short&#8209;term returns.</p>
         <p><strong>What the longevity buys:</strong> reputation as a durable asset, supplier and customer relationships measured in decades, and a willingness to invest where payback is slow.</p>
         <p><strong>What it costs:</strong> slow exit from failing businesses, resistance to restructuring, boards that have historically been insular, and low capital efficiency. Japan's corporate governance reforms since 2014, and the Tokyo Stock Exchange's recent pressure on companies trading below book value, are direct attempts to address exactly this.</p>
@@ -2085,10 +2104,10 @@ kbd{border:1px solid var(--rule);padding:.1cqh .35cqw;border-radius:2px;color:va
   <div class="veil" style="background:linear-gradient(88deg,rgba(9,12,20,.95) 44%,rgba(9,12,20,.2))"></div>
   <div class="pad">
     <div class="eyebrow rise">Scene 61 &middot; Design</div>
-    <div style="max-width:46ch;margin-top:auto;margin-bottom:auto">
+    <div class="narr">
       <h1 class="rise">When function becomes beautiful</h1>
-      <p class="lede rise" style="margin-top:2.2cqh">Japanese design is often described in terms of minimalism. A more useful description is <em>resolution</em>: the removal of everything that does not serve use, until what remains is exactly sufficient.</p>
-      <div class="stack gap-s rise" style="margin-top:2.4cqh">
+      <p class="lede rise">Japanese design is often described in terms of minimalism. A more useful description is <em>resolution</em>: the removal of everything that does not serve use, until what remains is exactly sufficient.</p>
+      <div class="stack gap-s rise">
         <p>Some of it comes from constraint. Small homes make modularity, stackability and storage into design problems worth solving properly. Dense cities make packaging, signage and wayfinding into disciplines.</p>
         <p>Some of it is institutional. The <em>mingei</em> folk&#8209;craft movement of the 1920s and 30s, led by Yanagi Soetsu, argued that anonymous everyday objects made by unknown craftspeople held real aesthetic value &mdash; a position that shaped how Japanese design thought about ordinary things for a century afterwards.</p>
         <p>And some of it is commercial. Post&#8209;war industrial design connected craft sensibility to mass production, and firms built export reputations on it. Muji's stated proposition &mdash; no brand, no ornament, the object as it needs to be &mdash; is a marketing strategy, and it is also a genuine design position.</p>
@@ -2116,7 +2135,7 @@ kbd{border:1px solid var(--rule);padding:.1cqh .35cqw;border-radius:2px;color:va
       <h1 style="font-size:3.4cqw;max-width:20ch">The art of making the same thing better</h1>
       <p class="lede" style="font-size:1.2cqw;max-width:44ch">Western innovation narratives favour the breakthrough. A great deal of economically significant innovation is instead cumulative &mdash; and Japanese industry became unusually good at capturing it.</p>
     </div>
-    <div class="figwrap rise" data-diagram="improve" style="margin-top:2.4cqh;min-height:34cqh" aria-label="Diagram contrasting breakthrough innovation as discrete jumps with cumulative incremental improvement compounding over time"></div>
+    <div class="figwrap rise" data-diagram="improve" style="margin-top:2.2cqh;min-height:30cqh" aria-label="Diagram contrasting breakthrough innovation as discrete jumps with cumulative incremental improvement compounding over time"></div>
     <div class="cols c3 rise" style="margin-top:1.4cqh;gap:3.2cqw">
       <div class="panel"><h3>Why it compounds</h3><p style="font-size:.96cqw">A one per cent improvement captured and standardised becomes the new baseline for the next one. Improvement that is <em>recorded</em> compounds; improvement that stays in one person's head does not.</p></div>
       <div class="panel"><h3>Why it is hard to copy</h3><p style="font-size:.96cqw">It requires that the people closest to the work are able to report problems without penalty, and that management treats a stopped line as information rather than failure. That is culture in the organisational sense &mdash; and it is built, not inherited.</p></div>
@@ -2140,14 +2159,14 @@ kbd{border:1px solid var(--rule);padding:.1cqh .35cqw;border-radius:2px;color:va
     <div class="eyebrow rise">Scene 63 &middot; Writing</div>
     <h1 class="rise" style="margin-top:1cqh;max-width:24ch">A language written in layers</h1>
     <p class="lede rise" style="margin-top:1.8cqh;max-width:62ch">Japanese is written with three scripts simultaneously, plus the Latin alphabet and Arabic numerals. It is not redundancy. Each script carries a different signal, and readers use the difference.</p>
-    <div class="figwrap rise" data-diagram="script" style="margin-top:2.2cqh;min-height:30cqh" aria-label="Diagram showing how a single Japanese sentence combines kanji, hiragana, katakana, Latin letters and Arabic numerals, with the role of each script labelled"></div>
+    <div class="figwrap rise" data-diagram="script" style="margin-top:2cqh;min-height:24cqh" aria-label="Diagram showing how a single Japanese sentence combines kanji, hiragana, katakana, Latin letters and Arabic numerals, with the role of each script labelled"></div>
     <div class="cols c4 rise" style="margin-top:1.6cqh;gap:2.6cqw">
       <div class="panel"><h3>Kanji</h3><p style="font-size:.94cqw">Characters adopted from Chinese, carrying meaning. Roughly 2,100 are designated for everyday use, and they do the heavy lifting of content words.</p></div>
       <div class="panel"><h3>Hiragana</h3><p style="font-size:.94cqw">A syllabary derived from cursive kanji, handling grammar &mdash; the endings, particles and connective tissue that Chinese characters cannot express.</p></div>
       <div class="panel"><h3>Katakana</h3><p style="font-size:.94cqw">A second syllabary, marking loanwords, technical terms, onomatopoeia and emphasis. Its use signals foreignness or emphasis before a word is even read.</p></div>
       <div class="panel"><h3>And the rest</h3><p style="font-size:.94cqw">Latin letters for brand names and abbreviations; Arabic numerals throughout; vertical and horizontal setting both in daily use, sometimes on the same page.</p></div>
     </div>
-    <div class="rise" style="margin-top:2.4cqh;border-left:2px solid var(--accent);padding-left:1.6cqw;max-width:100ch">
+    <div class="rise" style="margin-top:1.8cqh;border-left:2px solid var(--accent);padding-left:1.6cqw;max-width:100ch">
       <p><strong>The reinvention pattern, in a writing system.</strong> A foreign script was adopted, then extended with two native syllabaries to fit a language it did not suit, then supplemented with a third alphabet. Nothing was discarded. The result is more complex than any single system &mdash; and it carries information that a single system cannot.</p>
     </div>
   </div>
@@ -2353,14 +2372,14 @@ kbd{border:1px solid var(--rule);padding:.1cqh .35cqw;border-radius:2px;color:va
   <div class="pad">
     <div class="clock rise">07:30</div>
     <h1 class="rise" style="margin-top:1.2cqh;max-width:20ch">The city moves</h1>
-    <div class="split split-3-2 rise" style="margin-top:2.2cqh;flex:1;min-height:0;align-items:center;gap:4.5cqw">
+    <div class="split split-3-2 rise" style="margin-top:1.8cqh;flex:1;min-height:0;align-items:center;gap:4.5cqw;overflow:hidden">
       <div class="stack gap-m">
-        <p class="lede" style="font-size:1.35cqw">Shinjuku Station handles more passengers than any other station in the world &mdash; a scale of daily throughput that has no real equivalent elsewhere.</p>
+        <p class="lede" style="font-size:1.32cqw">Shinjuku Station handles more passengers than any other station in the world &mdash; a scale of daily throughput that has no real equivalent elsewhere.</p>
         <div class="cols c2" style="gap:3cqw">
-          <div class="panel"><h3>Why rail, not road</h3><p style="font-size:.94cqw">Dense cities on scarce flat land, plus private railway companies that developed the land they served, produced a country organised around stations. The station is the town centre, the shopping district and often the tallest building.</p></div>
-          <div class="panel"><h3>The precision</h3><p style="font-size:.94cqw">Shinkansen average delays are measured in seconds per train, including weather. That is a systems achievement &mdash; dedicated track, no level crossings, standardised rolling stock, tightly controlled maintenance &mdash; not a national temperament.</p></div>
+          <div class="panel"><h3>Why rail, not road</h3><p style="font-size:.9cqw;line-height:1.5">Dense cities on scarce flat land, plus private railway companies that developed the land they served, produced a country organised around stations. The station is the town centre, the shopping district and often the tallest building.</p></div>
+          <div class="panel"><h3>The precision</h3><p style="font-size:.9cqw;line-height:1.5">Shinkansen average delays are measured in seconds per train, including weather. That is a systems achievement &mdash; dedicated track, no level crossings, standardised rolling stock, tightly controlled maintenance &mdash; not a national temperament.</p></div>
         </div>
-        <p><strong>And the cost side.</strong> Peak crowding on some Tokyo lines has historically run well above comfortable capacity. Long commutes shape where people live, when they see their children, and how much of a day belongs to them. Operators have spent years trying to flatten the peak with off&#8209;peak pricing and staggered working.</p>
+        <p style="font-size:1.06cqw"><strong>And the cost side.</strong> Peak crowding on some Tokyo lines has historically run well above comfortable capacity. Long commutes shape where people live, when they see their children, and how much of a day belongs to them. Operators have spent years trying to flatten the peak with off&#8209;peak pricing and staggered working.</p>
       </div>
       <div class="figwrap rise" data-diagram="station" aria-label="Chart comparing annual rail passenger journeys in Japan with other major economies, alongside Shinkansen average delay in seconds"></div>
     </div>
@@ -2448,10 +2467,10 @@ kbd{border:1px solid var(--rule);padding:.1cqh .35cqw;border-radius:2px;color:va
   <div class="veil" style="background:linear-gradient(88deg,rgba(11,13,18,.95) 42%,rgba(11,13,18,.22))"></div>
   <div class="pad">
     <div class="clock rise">18:30</div>
-    <div style="max-width:46ch;margin-top:auto;margin-bottom:auto">
+    <div class="narr">
       <h1 class="rise" style="margin-top:1cqh">After work &mdash; a category that barely existed</h1>
-      <p class="lede rise" style="margin-top:2cqh">For decades the standard account of the Japanese white&#8209;collar workday ended with obligatory drinking with colleagues. That account is now substantially out of date.</p>
-      <div class="stack gap-s rise" style="margin-top:2.2cqh">
+      <p class="lede rise">For decades the standard account of the Japanese white&#8209;collar workday ended with obligatory drinking with colleagues. That account is now substantially out of date.</p>
+      <div class="stack gap-s rise">
         <p>Average annual working hours have fallen considerably since the 1980s, though part of that fall reflects the growth of part&#8209;time work rather than shorter hours for full&#8209;time staff. The 2019 overtime caps put statutory limits and penalties behind the change.</p>
         <p>Younger workers report markedly less willingness to treat after&#8209;hours socialising as obligatory, and the pandemic accelerated remote and hybrid arrangements that had been discussed for years without moving.</p>
         <p><strong>What has not been solved:</strong> commuting time, which for many in the Tokyo region remains long; unrecorded overtime; and the fact that the burden of unpaid domestic and care work still falls disproportionately on women, which limits what "after work" means for a large share of the population.</p>
@@ -2534,10 +2553,10 @@ kbd{border:1px solid var(--rule);padding:.1cqh .35cqw;border-radius:2px;color:va
   <div class="veil" style="background:linear-gradient(92deg,rgba(7,10,13,.95) 44%,rgba(7,10,13,.2))"></div>
   <div class="pad">
     <div class="eyebrow rise">Scene 76 &middot; Content as industry</div>
-    <div style="max-width:47ch;margin-top:auto;margin-bottom:auto">
+    <div class="narr">
       <h1 class="rise" style="font-size:3.4cqw">From manga to global imagination</h1>
-      <p class="lede rise" style="margin-top:2cqh">The Japanese content industry works as a pipeline: manga serialisation tests ideas cheaply at scale, and the small proportion that succeed are promoted into animation, games, film and merchandise.</p>
-      <div class="stack gap-s rise" style="margin-top:2.2cqh">
+      <p class="lede rise">The Japanese content industry works as a pipeline: manga serialisation tests ideas cheaply at scale, and the small proportion that succeed are promoted into animation, games, film and merchandise.</p>
+      <div class="stack gap-s rise">
         <p><strong>Why the structure matters.</strong> Weekly serialisation with reader feedback is a low&#8209;cost, high&#8209;volume filter. Most series are cancelled. The survivors arrive at expensive adaptation already proven, with an existing audience &mdash; which lowers the risk of the expensive step. It is a portfolio strategy, and it is unusually well suited to hit&#8209;driven content.</p>
         <p><strong>Where the money is now.</strong> Overseas revenue for the Japanese animation industry has grown to rival or exceed the domestic market, driven by global streaming licensing. Merchandising, music, live events and games often earn more than the animation itself.</p>
         <p><strong>The problem the industry admits it has.</strong> Animation production work has long been characterised by low pay and severe hours, particularly for junior animators, and industry bodies and government have both examined it. A globally successful export sector has struggled to pay the people who make it.</p>
@@ -2627,7 +2646,7 @@ kbd{border:1px solid var(--rule);padding:.1cqh .35cqw;border-radius:2px;color:va
       <h1 style="font-size:3.3cqw;max-width:16ch">The demographic clock</h1>
       <div class="chart-q" style="max-width:44ch;text-align:right">Japan is not ageing gradually. It is passing through the fastest demographic transition of any large economy in modern history &mdash; and it is roughly twenty years ahead of several others.</div>
     </div>
-    <div class="figwrap rise" data-chart="pyramid" style="margin-top:1.8cqh;min-height:38cqh" aria-label="Three population pyramids for Japan comparing 1950, 2025 and the 2070 projection, showing the shift from a broad-based young population to a top-heavy older one"></div>
+    <div class="figwrap rise" data-chart="pyramid" style="margin-top:1.6cqh;min-height:32cqh" aria-label="Three population pyramids for Japan comparing 1950, 2025 and the 2070 projection, showing the shift from a broad-based young population to a top-heavy older one"></div>
     <div class="cols c4 rise" style="margin-top:1.2cqh;gap:2.6cqw">
       <div class="panel"><span class="num">The input</span><h3>Births</h3><p style="font-size:.9cqw">671,236 births in 2025 &mdash; a record low, down from over 2.5 million at the 1949 peak. The total fertility rate fell to 1.14, a tenth consecutive annual decline.</p></div>
       <div class="panel"><span class="num">The stock</span><h3>Population</h3><p style="font-size:.9cqw">123.0 million at the 2025 census, down 3.1 million in five years &mdash; the steepest fall recorded. Official projections indicate continued decline through the century.</p></div>
@@ -2660,7 +2679,7 @@ kbd{border:1px solid var(--rule);padding:.1cqh .35cqw;border-radius:2px;color:va
 
   <!-- BEAT 1 — the three scenarios -->
   <div class="beat" data-step="0">
-    <div class="pad" style="padding-top:5.5cqh;padding-bottom:4.4cqh">
+    <div class="pad" style="padding-top:5cqh;padding-bottom:12.6cqh">
       <div style="display:flex;justify-content:space-between;align-items:baseline;gap:3cqw">
         <div class="eyebrow">Scene 80 &middot; Japan 2050</div>
         <span class="tag warn">Scenarios, not forecasts</span>
@@ -2952,31 +2971,65 @@ function brush(c,w,h,r,p,n,opt){
 }
 
 function figureSil(c,w,h,r,p){
-  // abstract standing figure — deliberately not a face
-  const cx=w*(.38+r()*.24), base=h*1.02, scale=h*.78;
-  const col = mix(p.ground, p.ink, .30+r()*.18);
-  c.fillStyle=col;
-  const headR=scale*.088, headY=base-scale*.86;
-  c.beginPath(); c.arc(cx, headY, headR, 0, 6.284); c.fill();
+  /* An abstract standing figure — deliberately not a face. Each seed varies
+     height, build, stance, framing and tone so the Scene 67 grid reads as
+     twelve different people rather than one repeated avatar. */
+  const scale = h*(0.56 + r()*0.42);          // how close the subject stands
+  const cx    = w*(0.30 + r()*0.40);
+  const base  = h*(1.00 + r()*0.06);
+  const build = 0.82 + r()*0.55;              // narrow to broad shoulders
+  const headR = scale*(0.075 + r()*0.028);
+  const lean  = (r()-0.5)*scale*0.055;        // slight shift of weight
+  const shoulderY = base - scale*(0.70 + r()*0.09);
+  const headY = shoulderY - headR*(1.35 + r()*0.5);
+  const col = mix(p.ground, p.ink, 0.22 + r()*0.30);
+
+  c.fillStyle = col;
+  c.beginPath(); c.arc(cx+lean*1.4, headY, headR, 0, 6.284); c.fill();
+
+  const halfTop = scale*0.055*build, halfHip = scale*0.085*build;
   c.beginPath();
-  c.moveTo(cx-scale*.14, base);
-  c.lineTo(cx-scale*.155, base-scale*.52);
-  c.quadraticCurveTo(cx-scale*.13, base-scale*.74, cx, base-scale*.755);
-  c.quadraticCurveTo(cx+scale*.13, base-scale*.74, cx+scale*.155, base-scale*.52);
-  c.lineTo(cx+scale*.14, base);
+  c.moveTo(cx-halfHip, base);
+  c.lineTo(cx-halfHip*0.94, shoulderY + scale*0.18);
+  c.quadraticCurveTo(cx-halfHip*1.02+lean, shoulderY, cx-halfTop+lean, shoulderY-scale*0.015);
+  c.quadraticCurveTo(cx+lean, shoulderY-scale*0.045, cx+halfTop+lean, shoulderY-scale*0.015);
+  c.quadraticCurveTo(cx+halfHip*1.02+lean, shoulderY, cx+halfHip*0.94, shoulderY + scale*0.18);
+  c.lineTo(cx+halfHip, base);
   c.closePath(); c.fill();
-  c.globalAlpha=.5; c.fillStyle=p.accent;
-  c.fillRect(cx-scale*.155, base-scale*.53, scale*.31, 1.5);
-  c.globalAlpha=1;
+
+  // a single accent mark — a strap, a collar, a tool line
+  if(r() > 0.35){
+    c.globalAlpha = 0.35 + r()*0.3; c.fillStyle = p.accent;
+    const y = shoulderY + scale*(0.06 + r()*0.16);
+    c.fillRect(cx-halfHip*0.9, y, halfHip*1.8, Math.max(1.2, scale*0.008));
+    c.globalAlpha = 1;
+  }
 }
 
+/* One 128x128 noise tile, built once and reused as a repeating pattern.
+   The first implementation drew ~70,000 one-pixel rects per canvas, which made
+   the multi-canvas scenes (67 and 80) slow enough to see. */
+let GRAIN_TILE = null;
+function grainTile(){
+  if(GRAIN_TILE) return GRAIN_TILE;
+  const S=128, cv=document.createElement("canvas"); cv.width=cv.height=S;
+  const cc=cv.getContext("2d"), img=cc.createImageData(S,S), d=img.data, r=rng(20260901);
+  for(let i=0;i<S*S;i++){
+    const v=r(), o=i*4;
+    d[o]=d[o+1]=d[o+2]= v<.5 ? 0 : 255;
+    d[o+3]= Math.floor(Math.abs(v-.5)*2*255);
+  }
+  cc.putImageData(img,0,0);
+  GRAIN_TILE=cv; return cv;
+}
 function grain(c,w,h,r,amount){
-  const n = Math.floor(w*h/26);
-  c.globalAlpha=amount||.05; c.fillStyle="#ffffff";
-  for(let i=0;i<n;i++) c.fillRect(r()*w, r()*h, 1, 1);
-  c.globalAlpha=amount?amount*.7:.035; c.fillStyle="#000000";
-  for(let i=0;i<n;i++) c.fillRect(r()*w, r()*h, 1, 1);
-  c.globalAlpha=1;
+  const pat=c.createPattern(grainTile(),"repeat");
+  if(!pat) return;
+  c.save();
+  c.globalAlpha = amount==null?.05:amount;
+  c.globalCompositeOperation = "overlay";
+  c.fillStyle=pat; c.fillRect(0,0,w,h);
+  c.restore();
 }
 function vignette(c,w,h,strength){
   const g=c.createRadialGradient(w/2,h/2,Math.min(w,h)*.22,w/2,h/2,Math.max(w,h)*.78);
@@ -3186,10 +3239,16 @@ const ART = {
     const hz=h*.44, vx=w*.46;
     c.strokeStyle=mix(p.ground,p.ink,.42); c.lineWidth=2;
     [[-1],[1]].forEach(function(s){ c.beginPath(); c.moveTo(vx+s[0]*w*.30, h); c.lineTo(vx+s[0]*w*.012, hz); c.stroke(); });
-    let y=h, step=h*.055;
-    while(y>hz){ const t=(y-hz)/(h-hz); const halfw=w*.012+ (w*.30-w*.012)*t;
-      c.strokeStyle="rgba(232,227,217,"+(0.05+t*0.18)+")"; c.lineWidth=1+t*1.5;
-      c.beginPath(); c.moveTo(vx-halfw,y); c.lineTo(vx+halfw,y); c.stroke(); y-=step; step*=.90; }
+    // sleepers, spaced by a geometric series that is normalised so it actually
+    // reaches the horizon (a raw shrinking step converges short of it)
+    const SLEEPERS=34;
+    for(let i=0;i<SLEEPERS;i++){
+      const u=1-Math.pow(1-i/SLEEPERS, 2.4);   // dense near the horizon
+      const y=h-(h-hz)*u, t=(y-hz)/(h-hz);
+      const halfw=w*.012+(w*.30-w*.012)*t;
+      c.strokeStyle="rgba(232,227,217,"+(0.05+t*0.18).toFixed(3)+")"; c.lineWidth=1+t*1.5;
+      c.beginPath(); c.moveTo(vx-halfw,y); c.lineTo(vx+halfw,y); c.stroke();
+    }
     glow(c,w,h,vx,hz,h*.16,mix(p.accent,"#ffffff",.4),.55); },
 
   commute(c,w,h,r,p){ vgrad(c,w,h, mix(p.ground,"#000000",.15), p.ground);
@@ -3335,16 +3394,57 @@ const ART = {
     c.fillStyle=mix(p.ground,p.haze,.42);
     c.fillRect(w*.11,h*.46,w*.20,h*.12); },
 
-  hands(c,w,h,r,p){ vgrad(c,w,h, mix(p.ground,"#000000",.18), p.ground);
-    glow(c,w,h,w*.44,h*.5,h*.5,"rgba(232,227,217,.13)",.7);
-    c.strokeStyle=mix(p.ground,p.ink,.45); c.lineWidth=h*.012; c.lineCap="round";
-    for(let i=0;i<5;i++){ const a=-0.9+i*.34, L=h*(.20+r()*.10);
-      c.beginPath(); c.moveTo(w*.42,h*.62);
-      c.quadraticCurveTo(w*.42+Math.cos(a)*L*.6, h*.62+Math.sin(a)*L*.6, w*.42+Math.cos(a)*L, h*.62+Math.sin(a)*L*1.05);
+  hands(c,w,h,r,p){
+    /* The workbench rather than the hand: procedural anatomy reads badly, so
+       this plate carries "craft" through a lit work surface, tools and a piece
+       being turned. */
+    vgrad(c,w,h, mix(p.ground,"#000000",.28), mix(p.ground,p.haze,.14));
+    const deskY=h*.60;
+    glow(c,w,h,w*.46,deskY+h*.04,h*.60,"rgba(244,236,216,.22)",.85);
+    // the bench top, lit from the left
+    const g=c.createLinearGradient(0,deskY,w,h);
+    g.addColorStop(0, mix(p.ground,p.haze,.52));
+    g.addColorStop(.55,mix(p.ground,p.haze,.30));
+    g.addColorStop(1, mix(p.ground,"#000000",.20));
+    c.fillStyle=g; c.fillRect(0,deskY,w,h-deskY);
+    // grain of the bench
+    c.globalAlpha=.30; c.strokeStyle=mix(p.ground,p.ink,.16); c.lineWidth=1;
+    for(let i=0;i<16;i++){ const y=deskY+4+i*(h-deskY)/16;
+      c.beginPath(); c.moveTo(0,y);
+      for(let x=0;x<=w;x+=26) c.lineTo(x, y+Math.sin(x*.012+i)*2.2);
       c.stroke(); }
-    c.beginPath(); c.arc(w*.40,h*.66,h*.075,0,6.284); c.fillStyle=mix(p.ground,p.ink,.34); c.fill();
-    c.globalAlpha=.4; c.strokeStyle=p.accent; c.lineWidth=1.4;
-    c.beginPath(); c.arc(w*.55,h*.42,h*.16,-.6,1.4); c.stroke(); c.globalAlpha=1; c.lineWidth=1; },
+    c.globalAlpha=1;
+    c.strokeStyle=mix(p.ground,p.ink,.22); c.lineWidth=1.2;
+    c.beginPath(); c.moveTo(0,deskY); c.lineTo(w,deskY); c.stroke();
+    // the piece on the bench, with turning marks
+    const px=w*.50, py=deskY+h*.12, pr=h*.115;
+    c.fillStyle=mix(p.ground,p.haze,.62);
+    c.beginPath(); c.ellipse(px,py,pr,pr*.42,0,0,6.284); c.fill();
+    c.globalAlpha=.55; c.strokeStyle=mix(p.ground,p.accent,.6); c.lineWidth=1;
+    for(let i=1;i<=5;i++){ c.beginPath(); c.ellipse(px,py,pr*(i/6),pr*.42*(i/6),0,0,6.284); c.stroke(); }
+    c.globalAlpha=1;
+    c.fillStyle="rgba(0,0,0,.35)";
+    c.beginPath(); c.ellipse(px+h*.012,py+pr*.42,pr*1.05,pr*.14,0,0,6.284); c.fill();
+    // tools laid out in a row, as a craftsperson keeps them
+    const tools=[[.14,.60],[.22,.86],[.29,.72],[.78,.68],[.86,.90],[.92,.55]];
+    tools.forEach(function(t){
+      const tx=w*t[0], L=h*t[1]*.30, ang=-1.14+ (r()-.5)*.30;
+      c.strokeStyle=mix(p.ground,p.ink,.34); c.lineWidth=h*.012; c.lineCap="round";
+      c.beginPath(); c.moveTo(tx,deskY+h*.30);
+      c.lineTo(tx+Math.cos(ang)*L*.3, deskY+h*.30+Math.sin(ang)*L); c.stroke();
+      c.strokeStyle=mix(p.ground,p.haze,.55); c.lineWidth=h*.020;
+      c.beginPath(); c.moveTo(tx,deskY+h*.30);
+      c.lineTo(tx+Math.cos(ang)*L*.10, deskY+h*.30+Math.sin(ang)*L*.34); c.stroke();
+    });
+    c.lineWidth=1; c.lineCap="butt";
+    // shavings caught in the light
+    for(let i=0;i<70;i++){
+      const x=px+(r()-.5)*w*.42, y=deskY+r()*(h-deskY);
+      c.globalAlpha=.10+r()*.35; c.fillStyle=mix(p.haze,p.ink,.5);
+      c.fillRect(x,y,1.5+r()*3,1+r()*1.4);
+    }
+    c.globalAlpha=1;
+    vignette(c,w,h,.55); },
 
   kofun(c,w,h,r,p){ vgrad(c,w,h, mix(p.haze,"#000000",.3), p.ground);
     glow(c,w,h,w*.5,h*.5,h*.8,mix(p.haze,p.accent,.14),.3);
@@ -3358,12 +3458,17 @@ const ART = {
     c.beginPath(); c.arc(cx+R*.55, cy, R*.6, 0, 6.284); c.stroke();
     grid3d(c,w,h,r,p,{horizon:.30,alpha:.07}); },
 
-  portrait(c,w,h,r,p){ vgrad(c,w,h, mix(p.ground,p.haze,.10+r()*.14), mix(p.ground,"#000000",.15));
-    glow(c,w,h,w*(.3+r()*.4),h*.3,h*.9,mix(p.haze,p.accent,.16+r()*.2),.4);
+  portrait(c,w,h,r,p){
+    const warm = r();
+    vgrad(c,w,h,
+      mix(mix(p.ground,p.haze,.12+r()*.22), warm>.5?"#3A3026":"#26313A", .12+r()*.22),
+      mix(p.ground,"#000000",.10+r()*.22));
+    glow(c,w,h,w*(.18+r()*.64),h*(.18+r()*.3),h*(.7+r()*.5),
+      mix(p.haze,p.accent,.12+r()*.28), .28+r()*.26);
     figureSil(c,w,h,r,p);
-    c.globalAlpha=.12; c.fillStyle=p.ink;
+    c.globalAlpha=.10; c.fillStyle=p.ink;
     for(let i=0;i<3;i++) c.fillRect(0,h*(.2+r()*.6),w,1); c.globalAlpha=1;
-    vignette(c,w,h,.5); }
+    vignette(c,w,h,.40+r()*.25); }
 };
 ART.storm2 = ART.storm;
 </script>
@@ -3419,27 +3524,28 @@ const CHART = {
 
 thennow(el,p){
   const W=1000,H=380, s=svgRoot([W,H]); const rows=DATA.thennow;
-  const x0=270, x1=W-120, rh=H/rows.length;
+  const x0=380, x1=W-150, rh=H/rows.length;
   rows.forEach(function(d,i){
     const y=rh*i+rh/2;
     const lo=Math.min(d.a,d.b), hi=Math.max(d.a,d.b);
     const norm=v=> x0 + (v-lo)/((hi-lo)||1)*(x1-x0);
     const xa=norm(d.a), xb=norm(d.b);
     const rising = d.b>d.a;
-    s.appendChild(E("text",{x:250,y:y+4,"text-anchor":"end",class:"axl"},d.k));
+    s.appendChild(E("text",{x:330,y:y+4,"text-anchor":"end",class:"axl"},d.k));
     s.appendChild(E("line",{x1:x0-6,x2:x1+6,y1:y,y2:y,class:"gridline"}));
     s.appendChild(E("line",{x1:xa,x2:xb,y1:y,y2:y,stroke:rising?SER[0]:SER[3],"stroke-width":2.5,"stroke-linecap":"round",opacity:".55"}));
     s.appendChild(E("circle",{cx:xa,cy:y,r:5,fill:"#0B0E11",stroke:"#9AA3AC","stroke-width":2}));
     s.appendChild(E("circle",{cx:xb,cy:y,r:6,fill:rising?SER[0]:SER[3],stroke:"#0B0E11","stroke-width":2}));
-    const av=d.a.toFixed(d.d)+d.u.replace("&amp;","&"), bv=d.b.toFixed(d.d)+d.u.replace("&amp;","&");
-    const aLeft = xa<xb;
-    s.appendChild(E("text",{x:xa+(aLeft?-12:12),y:y-11,"text-anchor":aLeft?"end":"start",class:"dlabel",fill:"#9AA3AC"},av));
-    s.appendChild(E("text",{x:xa+(aLeft?-12:12),y:y+2,"text-anchor":aLeft?"end":"start",class:"ax"},d.ya));
-    s.appendChild(E("text",{x:xb+(aLeft?12:-12),y:y-11,"text-anchor":aLeft?"start":"end",class:"dlabel"},bv));
-    s.appendChild(E("text",{x:xb+(aLeft?12:-12),y:y+2,"text-anchor":aLeft?"start":"end",class:"ax"},d.yb));
+    const av=d.a.toFixed(d.d)+d.u, bv=d.b.toFixed(d.d)+d.u;
+    // value above the dot, year below it — never beside, so nothing can collide
+    const aOut = xa<xb ? -1 : 1;
+    s.appendChild(E("text",{x:xa,y:y-13,"text-anchor":"middle",class:"dlabel",fill:"#9AA3AC"},av));
+    s.appendChild(E("text",{x:xa,y:y+18,"text-anchor":"middle",class:"ax"},d.ya));
+    s.appendChild(E("text",{x:xb,y:y-13,"text-anchor":"middle",class:"dlabel"},bv));
+    s.appendChild(E("text",{x:xb,y:y+18,"text-anchor":"middle",class:"ax"},d.yb));
   });
   el.appendChild(s);
-  legend(el,[["Higher now",SER[0]],["Lower now",SER[3]]],"Each row is scaled to its own range — lengths compare direction, not magnitude.");
+  legend(el,[["Higher now",SER[0]],["Lower now",SER[3]]],"Each row is scaled to its own range — bar length shows direction, not magnitude.");
 },
 
 growth(el,p){
@@ -3584,7 +3690,8 @@ pyramid(el,p){
 };
 
 function legend(el,items,note){
-  const d=document.createElement("div"); d.className="legend"; d.style.marginTop=".8cqh";
+  el.classList.add("has-legend");
+  const d=document.createElement("div"); d.className="legend"; d.style.marginTop=".8cqh"; d.style.flex="0 0 auto";
   items.forEach(function(it){ const sp=document.createElement("span");
     const i=document.createElement("i"); i.style.background=it[1];
     sp.appendChild(i); sp.appendChild(document.createTextNode(it[0])); d.appendChild(sp); });
@@ -3690,29 +3797,33 @@ sengoku(el){
   JP.forEach(function(k){
     s.appendChild(E("path",{d:poly(GEO[k],P),fill:"#17171A",stroke:"#3A3A40","stroke-width":1.1,"stroke-linejoin":"round"})); });
   const centres=[
-    ["Kyoto",135.77,35.01,"The imperial capital — the prize"],
-    ["Azuchi",136.14,35.15,"Oda Nobunaga"],
-    ["Osaka",135.50,34.69,"Ishiyama Honganji, then Hideyoshi"],
-    ["Odawara",139.15,35.25,"Hojo"],
-    ["Kai",138.57,35.66,"Takeda"],
-    ["Echigo",138.24,37.91,"Uesugi"],
-    ["Owari",136.90,35.18,"Oda, then Tokugawa"],
-    ["Sendai",140.87,38.27,"Date"],
-    ["Aki",132.46,34.39,"Mori"],
-    ["Tosa",133.53,33.56,"Chosokabe"],
-    ["Bungo",131.61,33.24,"Otomo"],
-    ["Satsuma",130.56,31.60,"Shimazu"],
-    ["Edo",139.77,35.68,"A minor castle town in 1590"]
+    ["Kyoto",135.77,35.01,"The imperial capital — the prize", -78,-30],
+    ["Azuchi",136.14,35.15,"Oda Nobunaga",                      64,-46],
+    ["Osaka",135.50,34.69,"Ishiyama Honganji, then Hideyoshi", -86, 16],
+    ["Owari",136.90,35.18,"Oda, then Tokugawa",                 58, -6],
+    ["Odawara",139.15,35.25,"Hojo",                             56, 34],
+    ["Kai",138.57,35.66,"Takeda",                              -52, 30],
+    ["Echigo",138.24,37.91,"Uesugi",                           -54,-14],
+    ["Sendai",140.87,38.27,"Date",                              46,-12],
+    ["Aki",132.46,34.39,"Mori",                                -46,-16],
+    ["Tosa",133.53,33.56,"Chosokabe",                          -46, 26],
+    ["Bungo",131.61,33.24,"Otomo",                             -50,  6],
+    ["Satsuma",130.56,31.60,"Shimazu",                         -52, 20],
+    ["Edo",139.77,35.68,"A minor castle town in 1590",          62, 12]
   ];
-  centres.forEach(function(c,i){ const q=P(c[1],c[2]);
+  centres.forEach(function(c){ const q=P(c[1],c[2]);
     const key = (c[0]==="Kyoto"||c[0]==="Edo");
-    s.appendChild(E("circle",{cx:q[0],cy:q[1],r:key?9:6,fill:key?"#B9A98C":"#B9A98C",opacity:".13"}));
-    s.appendChild(E("rect",{x:q[0]-2.6,y:q[1]-2.6,width:5.2,height:5.2,fill:key?"#B9A98C":"#8E8577",transform:"rotate(45 "+q[0]+" "+q[1]+")"}));
-    const right = c[1]>136.5;
-    s.appendChild(E("text",{x:q[0]+(right?8:-8),y:q[1]-1,"text-anchor":right?"start":"end","font-size":9.5,fill:"#CFCCC6","font-family":"IBM Plex Mono, monospace"},c[0]));
-    s.appendChild(E("text",{x:q[0]+(right?8:-8),y:q[1]+9,"text-anchor":right?"start":"end","font-size":8,fill:"#6A727A","font-family":"IBM Plex Mono, monospace"},c[2]));
+    const lx=q[0]+c[4], ly=q[1]+c[5], right=c[4]>0;
+    s.appendChild(E("line",{x1:q[0],y1:q[1],x2:lx+(right?-4:4),y2:ly-3,
+      stroke:"#6A6152","stroke-width":.8,opacity:".7"}));
+    s.appendChild(E("circle",{cx:q[0],cy:q[1],r:key?9:6,fill:"#B9A98C",opacity:".13"}));
+    s.appendChild(E("rect",{x:q[0]-2.6,y:q[1]-2.6,width:5.2,height:5.2,
+      fill:key?"#E8E3D9":"#8E8577",transform:"rotate(45 "+q[0]+" "+q[1]+")"}));
+    s.appendChild(E("text",{x:lx,y:ly,"text-anchor":right?"start":"end","font-size":9.5,
+      fill:key?"#E8E3D9":"#CFCCC6","font-family":"IBM Plex Mono, monospace"},c[0]));
+    s.appendChild(E("text",{x:lx,y:ly+10,"text-anchor":right?"start":"end","font-size":8,
+      fill:"#6A727A","font-family":"IBM Plex Mono, monospace"},c[3]));
   });
-  const t=P(130.9,30.9);
   s.appendChild(E("text",{x:22,y:H-16,"font-size":8.5,fill:"#5D666F","font-family":"IBM Plex Mono, monospace"},"Power centres and castle towns, later 16th century. Territorial control shifted continually;"));
   s.appendChild(E("text",{x:22,y:H-5,"font-size":8.5,fill:"#5D666F","font-family":"IBM Plex Mono, monospace"},"no fixed borders are shown because none existed for long enough to map."));
   el.appendChild(s);
